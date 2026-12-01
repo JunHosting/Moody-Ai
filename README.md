@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/lightbulb-twotone.svg" width="32" height="32" align="center" />
+  <img src="https://api.iconify.design/line-md/lightbulb-twotone.svg?color=%236366F1&height=32" width="32" height="32" align="center" />
   Moody AI — Workspace & Multi-Step AI Assistant
 </h1>
 
@@ -19,24 +19,24 @@
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/star-pulsating-twotone-loop.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/star-pulsating-twotone-loop.svg?color=%23F59E0B&height=22" width="22" height="22" align="center" />
   Fitur Utama
 </h2>
 
 | Fitur | Deskripsi |
 | :--- | :--- |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/speedometer-loop.svg" width="18" height="18" align="center" /> **Real-Time SSE Streaming** | Jawaban AI mengalir kata demi kata secara instan dengan latensi rendah tanpa menunggu seluruh respons selesai. |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/list-3-filled.svg" width="18" height="18" align="center" /> **Multi-Step Activity Flow** | Tugas kompleks otomatis dipecah menjadi beberapa langkah terstruktur lengkap dengan indikator progres langsung di UI. |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/folder-twotone.svg" width="18" height="18" align="center" /> **Analisa Proyek & Arsip ZIP** | Unggah file `.zip` atau dokumen proyek; sistem otomatis mengekstrak, mengindeks struktur folder, dan menganalisanya. |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/laptop-twotone.svg" width="18" height="18" align="center" /> **Sandboxed Terminal & Coding** | Eksekusi perintah shell di `/workspace` terisolasi serta verifikasi sintaks otomatis (`node --check`, `py_compile`, `bash -n`, dll). |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/account.svg" width="18" height="18" align="center" /> **Multi-Persona & Multi-Model** | Mendukung berbagai gaya respons (*Default*, *Programmer*, *Creative*, *Savage*) serta pilihan tier model (*Lite*, *Flash*, *Pro*). |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/security-twotone.svg" width="18" height="18" align="center" /> **Sistem Kuota Token & Auth** | Dilengkapi autentikasi JWT + Refresh Token, manajemen sesi, database JSON ringan tanpa instalasi SQL eksternal, dan kontrol saldo token. |
-| <img src="https://dl-cdn.junofficial.biz.id/line-md/text-box-twotone.svg" width="18" height="18" align="center" /> **Zero-Dependency ANSI Logger** | Log proses server dan aktivitas AI real-time berwarna di terminal tanpa library eksternal (`chalk`-free). |
+| <img src="https://api.iconify.design/line-md/speedometer-loop.svg?color=%2310B981&height=18" width="18" height="18" align="center" /> **Real-Time SSE Streaming** | Jawaban AI mengalir kata demi kata secara instan dengan latensi rendah tanpa menunggu seluruh respons selesai. |
+| <img src="https://api.iconify.design/line-md/list-3-filled.svg?color=%236366F1&height=18" width="18" height="18" align="center" /> **Multi-Step Activity Flow** | Tugas kompleks otomatis dipecah menjadi beberapa langkah terstruktur lengkap dengan indikator progres langsung di UI. |
+| <img src="https://api.iconify.design/line-md/folder-twotone.svg?color=%23F59E0B&height=18" width="18" height="18" align="center" /> **Analisa Proyek & Arsip ZIP** | Unggah file `.zip` atau dokumen proyek; sistem otomatis mengekstrak, mengindeks struktur folder, dan menganalisanya. |
+| <img src="https://api.iconify.design/line-md/laptop-twotone.svg?color=%230EA5E9&height=18" width="18" height="18" align="center" /> **Sandboxed Terminal & Coding** | Eksekusi perintah shell di `/workspace` terisolasi serta verifikasi sintaks otomatis (`node --check`, `py_compile`, `bash -n`, dll). |
+| <img src="https://api.iconify.design/line-md/account.svg?color=%238B5CF6&height=18" width="18" height="18" align="center" /> **Multi-Persona & Multi-Model** | Mendukung berbagai gaya respons (*Default*, *Programmer*, *Creative*, *Savage*) serta pilihan tier model (*Lite*, *Flash*, *Pro*). |
+| <img src="https://api.iconify.design/line-md/security-twotone.svg?color=%23EC4899&height=18" width="18" height="18" align="center" /> **Sistem Kuota Token & Auth** | Dilengkapi autentikasi JWT + Refresh Token, manajemen sesi, database JSON ringan tanpa instalasi SQL eksternal, dan kontrol saldo token. |
+| <img src="https://api.iconify.design/line-md/text-box-twotone.svg?color=%2314B8A6&height=18" width="18" height="18" align="center" /> **Zero-Dependency ANSI Logger** | Log proses server dan aktivitas AI real-time berwarna di terminal tanpa library eksternal (`chalk`-free). |
 
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/cog-loop.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/cog-loop.svg?color=%236366F1&height=22" width="22" height="22" align="center" />
   Teknologi yang Digunakan
 </h2>
 
@@ -49,7 +49,7 @@
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/heart-twotone.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/heart-twotone.svg?color=%23EF4444&height=22" width="22" height="22" align="center" />
   Kredit & Dukungan API
 </h2>
 
@@ -64,7 +64,7 @@ Proyek ini dikembangkan oleh **Jun Official** dan didukung penuh oleh **Xemzz** 
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/downloading-loop.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/downloading-loop.svg?color=%2310B981&height=22" width="22" height="22" align="center" />
   Panduan Instalasi & Menjalankan Proyek
 </h2>
 
@@ -127,7 +127,7 @@ Buka browser dan akses: **`http://localhost:3210`**
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/folder-multiple-twotone.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/folder-multiple-twotone.svg?color=%23F59E0B&height=22" width="22" height="22" align="center" />
   Struktur Proyek
 </h2>
 
@@ -154,7 +154,7 @@ Moody-AI/
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/alert-circle-loop.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/alert-circle-loop.svg?color=%23EF4444&height=22" width="22" height="22" align="center" />
   Catatan Keamanan Sebelum Push ke GitHub
 </h2>
 
@@ -171,7 +171,7 @@ database/
 ---
 
 <h2>
-  <img src="https://dl-cdn.junofficial.biz.id/line-md/chat-twotone.svg" width="22" height="22" align="center" />
+  <img src="https://api.iconify.design/line-md/chat-twotone.svg?color=%2325D366&height=22" width="22" height="22" align="center" />
   Komunitas, Update & Dukungan
 </h2>
 
