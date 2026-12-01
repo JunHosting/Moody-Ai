@@ -1,6 +1,9 @@
 <div align="center">
 
-# Moody AI — Workspace & Multi-Step AI Assistant
+<h1>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/lightbulb-twotone.svg" width="32" height="32" align="center" />
+  Moody AI — Workspace & Multi-Step AI Assistant
+</h1>
 
 **Asisten AI cerdas dengan dukungan Multi-Step Workflow, Eksekusi Workspace, Analisa Arsip ZIP, dan Real-Time Streaming.**
 
@@ -15,33 +18,42 @@
 
 ---
 
-## ![Features](https://img.shields.io/badge/-Fitur_Utama-111827?style=flat-square&logo=sparkles&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/star-pulsating-twotone-loop.svg" width="22" height="22" align="center" />
+  Fitur Utama
+</h2>
 
 | Fitur | Deskripsi |
 | :--- | :--- |
-| ![SSE](https://img.shields.io/badge/-Real--Time_SSE_Streaming-10B981?style=flat-square&logo=lightning&logoColor=white) | Jawaban AI mengalir kata demi kata secara instan dengan latensi rendah tanpa menunggu seluruh respons selesai. |
-| ![Workflow](https://img.shields.io/badge/-Multi--Step_Activity_Flow-6366F1?style=flat-square&logo=githubactions&logoColor=white) | Tugas kompleks otomatis dipecah menjadi beberapa langkah terstruktur lengkap dengan indikator progres langsung di UI. |
-| ![ZIP](https://img.shields.io/badge/-Analisa_Proyek_&_Arsip_ZIP-F59E0B?style=flat-square&logo=files&logoColor=white) | Unggah file `.zip` atau dokumen proyek; sistem otomatis mengekstrak, mengindeks struktur folder, dan menganalisanya. |
-| ![Terminal](https://img.shields.io/badge/-Sandboxed_Terminal_&_Coding-1E293B?style=flat-square&logo=gnubash&logoColor=white) | Eksekusi perintah shell di `/workspace` terisolasi serta verifikasi sintaks otomatis (`node --check`, `py_compile`, `bash -n`, dll). |
-| ![Persona](https://img.shields.io/badge/-Multi--Persona_&_Multi--Model-8B5CF6?style=flat-square&logo=openai&logoColor=white) | Mendukung berbagai gaya respons (*Default*, *Programmer*, *Creative*, *Savage*) serta pilihan tier model (*Lite*, *Flash*, *Pro*). |
-| ![Auth](https://img.shields.io/badge/-Sistem_Kuota_Token_&_Auth-EC4899?style=flat-square&logo=jsonwebtokens&logoColor=white) | Dilengkapi autentikasi JWT + Refresh Token, manajemen sesi, database JSON ringan tanpa instalasi SQL eksternal, dan kontrol saldo token. |
-| ![Logger](https://img.shields.io/badge/-Zero--Dependency_ANSI_Logger-0EA5E9?style=flat-square&logo=windowsterminal&logoColor=white) | Log proses server dan aktivitas AI real-time berwarna di terminal tanpa library eksternal (`chalk`-free). |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/speedometer-loop.svg" width="18" height="18" align="center" /> **Real-Time SSE Streaming** | Jawaban AI mengalir kata demi kata secara instan dengan latensi rendah tanpa menunggu seluruh respons selesai. |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/list-3-filled.svg" width="18" height="18" align="center" /> **Multi-Step Activity Flow** | Tugas kompleks otomatis dipecah menjadi beberapa langkah terstruktur lengkap dengan indikator progres langsung di UI. |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/folder-twotone.svg" width="18" height="18" align="center" /> **Analisa Proyek & Arsip ZIP** | Unggah file `.zip` atau dokumen proyek; sistem otomatis mengekstrak, mengindeks struktur folder, dan menganalisanya. |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/laptop-twotone.svg" width="18" height="18" align="center" /> **Sandboxed Terminal & Coding** | Eksekusi perintah shell di `/workspace` terisolasi serta verifikasi sintaks otomatis (`node --check`, `py_compile`, `bash -n`, dll). |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/account.svg" width="18" height="18" align="center" /> **Multi-Persona & Multi-Model** | Mendukung berbagai gaya respons (*Default*, *Programmer*, *Creative*, *Savage*) serta pilihan tier model (*Lite*, *Flash*, *Pro*). |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/security-twotone.svg" width="18" height="18" align="center" /> **Sistem Kuota Token & Auth** | Dilengkapi autentikasi JWT + Refresh Token, manajemen sesi, database JSON ringan tanpa instalasi SQL eksternal, dan kontrol saldo token. |
+| <img src="https://dl-cdn.junofficial.biz.id/line-md/text-box-twotone.svg" width="18" height="18" align="center" /> **Zero-Dependency ANSI Logger** | Log proses server dan aktivitas AI real-time berwarna di terminal tanpa library eksternal (`chalk`-free). |
 
 ---
 
-## ![Stack](https://img.shields.io/badge/-Teknologi_yang_Digunakan-111827?style=flat-square&logo=stackshare&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/cog-loop.svg" width="22" height="22" align="center" />
+  Teknologi yang Digunakan
+</h2>
 
-- ![Node](https://img.shields.io/badge/Runtime-Node.js_20%2B_(ES_Modules)-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-- ![Express](https://img.shields.io/badge/Framework-Express.js-000000?style=flat-square&logo=express&logoColor=white)
-- ![JWT](https://img.shields.io/badge/Keamanan_&_Sesi-JWT_+_Cookie_Parser_+_Scrypt-D63AFF?style=flat-square&logo=jsonwebtokens&logoColor=white)
-- ![JSON](https://img.shields.io/badge/Penyimpanan-Atomic_JSON_Database-0284C7?style=flat-square&logo=json&logoColor=white)
-- ![SSE](https://img.shields.io/badge/Streaming-Server--Sent_Events_(SSE)-F97316?style=flat-square&logo=cloudflare&logoColor=white)
+- **Runtime:** Node.js 20+ (ES Modules)
+- **Framework:** Express.js
+- **Keamanan & Sesi:** JSON Web Token (`jsonwebtoken`), `cookie-parser`, `crypto` (`scrypt`)
+- **Penyimpanan:** File-based Atomic JSON Database (`database/moody.json`)
+- **Streaming:** Server-Sent Events (SSE)
 
 ---
 
-## ![Credit](https://img.shields.io/badge/-Kredit_&_Dukungan_API-111827?style=flat-square&logo=handshake&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/heart-twotone.svg" width="22" height="22" align="center" />
+  Kredit & Dukungan API
+</h2>
 
-Proyek ini dikembangkan oleh **Jun Official** dan didukung penuh oleh **Xemzz** yang telah berkontribusi menyediakan infrastruktur **API AI gratis** yang dapat langsung diintegrasikan ke dalam source code ini.
+Proyek ini dikembangkan oleh **Jun Official** dan didukung penuh oleh **Xemzz** yang telah membantu menyediakan infrastruktur **API AI gratis** yang dapat langsung diintegrasikan ke dalam source code ini.
 
 - **Developer Code:** [Jun Official](https://github.com/JunHosting)
 - **API Partner & Supporter:** [Xemzz](https://ai.xemzz.web.id)
@@ -51,7 +63,10 @@ Proyek ini dikembangkan oleh **Jun Official** dan didukung penuh oleh **Xemzz** 
 
 ---
 
-## ![Install](https://img.shields.io/badge/-Panduan_Instalasi_&_Menjalankan_Proyek-111827?style=flat-square&logo=rocket&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/downloading-loop.svg" width="22" height="22" align="center" />
+  Panduan Instalasi & Menjalankan Proyek
+</h2>
 
 ### 1. Clone Repository
 
@@ -111,7 +126,10 @@ Buka browser dan akses: **`http://localhost:3210`**
 
 ---
 
-## ![Structure](https://img.shields.io/badge/-Struktur_Proyek-111827?style=flat-square&logo=filetree&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/folder-multiple-twotone.svg" width="22" height="22" align="center" />
+  Struktur Proyek
+</h2>
 
 ```text
 Moody-AI/
@@ -135,7 +153,10 @@ Moody-AI/
 
 ---
 
-## ![Security](https://img.shields.io/badge/-Catatan_Keamanan_Sebelum_Push_ke_GitHub-111827?style=flat-square&logo=shield&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/alert-circle-loop.svg" width="22" height="22" align="center" />
+  Catatan Keamanan Sebelum Push ke GitHub
+</h2>
 
 Pastikan file berikut sudah terdaftar di dalam `.gitignore` agar kredensial dan data pengguna tidak ikut terunggah:
 
@@ -149,7 +170,10 @@ database/
 
 ---
 
-## ![Community](https://img.shields.io/badge/-Komunitas,_Update_&_Dukungan-111827?style=flat-square&logo=wechat&logoColor=white)
+<h2>
+  <img src="https://dl-cdn.junofficial.biz.id/line-md/chat-twotone.svg" width="22" height="22" align="center" />
+  Komunitas, Update & Dukungan
+</h2>
 
 Suka dengan proyek **Moody AI**? Berikan **Star** di repository ini dan bergabung ke saluran resmi untuk mendapatkan update fitur terbaru, demo langsung, serta informasi integrasi API terbaru:
 
