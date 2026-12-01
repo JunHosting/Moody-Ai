@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Code Lab · Moody AI</title>
+  <link rel="icon" href="/moody.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--panel2:#171d28;--line:#283140;--muted:#8994a7;--text:#edf2fa;--accent:#9ee6c1;--accent2:#66c99b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -20%,#1d2d31 0,transparent 42%),var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif;min-height:100%;}
+    button,a{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px clamp(14px,3vw,38px) 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#d8f9e8,#62bb94);display:grid;place-items:center;color:#10251c;font-weight:900;font-size:19px;box-shadow:0 8px 28px #66c99b24}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}.brand h1{font-size:16px;margin:3px 0 0;letter-spacing:-.03em}.top-actions{display:flex;gap:9px;align-items:center}.link,.btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:9px 13px;border-radius:11px;text-decoration:none;transition:.18s ease}.link:hover,.btn:hover{background:#ffffff12;border-color:#526174;transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#10251c;font-weight:800}.btn.primary:hover{background:#baf3d6}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:26px 0 18px}.hero h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.055em;margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.6}.status{display:flex;align-items:center;gap:8px;color:#a9b5c6;font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;background:#67d49d;border-radius:50%;box-shadow:0 0 14px #67d49d99;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.4;box-shadow:0 0 4px #67d49d44}}.workspace{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:16px;align-items:stretch}.panel{background:linear-gradient(160deg,#151b25ed,#0f131bed);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 18px 60px #0004;min-width:0}.panel-head{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--line);background:#ffffff04}.panel-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.04em}.file-dot{width:9px;height:9px;border-radius:3px;background:#e8c17a}.panel-tools{display:flex;gap:7px}.btn.small{font-size:11px;padding:7px 10px;border-radius:9px}.editor-wrap{position:relative}.editor{display:block;width:100%;height:490px;resize:vertical;border:0;outline:0;background:#0b0f16;color:#d6e3f1;padding:20px;font:12.5px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto;caret-color:var(--accent)}.editor:focus{box-shadow:inset 0 0 0 1px #8edab544}.editor-foot{padding:10px 15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}.preview{display:flex;flex-direction:column;min-height:0}.preview-frame{width:100%;height:490px;border:0;background:#fff;display:block}.preview-foot{padding:10px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px}.activity{margin-top:16px;padding:15px 17px}.activity-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.activity-head strong{font-size:12px}.activity-head span{color:var(--muted);font-size:11px}.logs{display:flex;gap:8px;flex-wrap:wrap}.log{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#ffffff04;padding:8px 10px;border-radius:10px;color:#aab5c5;font-size:11px;animation:rise .25s ease both}.log i{width:6px;height:6px;border-radius:50%;background:#5d6b7d}.log.done i{background:#72d5a3}.log.active i{background:#e6c17a;animation:pulse .9s infinite}@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.hint{color:var(--muted);font-size:11px;line-height:1.6;margin:12px 2px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e4f8ed;color:#133b29;padding:10px 15px;border-radius:12px;font-size:12px;font-weight:700;transition:.2s;box-shadow:0 8px 30px #0005}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.workspace{grid-template-columns:1fr}.editor,.preview-frame{height:390px}.hero{align-items:flex-start;flex-direction:column}.status{white-space:normal}}@media(max-width:520px){.shell{padding:14px 11px 24px}.top{align-items:flex-start}.top-actions{gap:6px}.link,.btn{padding:8px 10px;font-size:11px}.brand h1{font-size:14px}.editor,.preview-frame{height:340px}.panel-head{padding:0 10px}.panel-tools{gap:4px}.btn.small{padding:7px 8px}.activity{padding:13px}.logs{display:grid;grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><div class="mark">M</div><div><div class="eyebrow">Moody AI workspace</div><h1>Code Lab</h1></div></div>
+      <div class="top-actions"><a class="link" href="/">← Back to chat</a><a class="link" href="/settings">Settings</a></div>
+    </header>
+    <section class="hero">
+      <div><h2>Build. Run. Refine.</h2><p>Write HTML, CSS, and JavaScript, then preview your work instantly in an isolated browser frame.</p></div>
+      <div class="status"><span class="dot"></span> Local preview environment ready</div>
+    </section>
+    <section class="workspace" aria-label="Code editor and live preview">
+      <article class="panel">
+        <div class="panel-head"><div class="panel-title"><span class="file-dot"></span> index.html</div><div class="panel-tools"><button class="btn small" id="reset">Reset</button><button class="btn small" id="copy">Copy</button><button class="btn small primary" id="run">▶ Run code</button></div></div>
+        <div class="editor-wrap"><label for="source" style="position:absolute;left:-9999px">HTML source code</label><textarea id="source" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+        <div class="editor-foot"><span id="line-count">1 line</span><span>HTML · CSS · JavaScript</span></div>
+      </article>
+      <article class="panel preview">
+        <div class="panel-head"><div class="panel-title">◫ Live preview</div><div class="panel-tools"><button class="btn small" id="refresh">↻ Refresh</button></div></div>
+        <iframe id="preview" class="preview-frame" title="Live code preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        <div class="preview-foot"><span id="preview-state">Waiting for first run</span><span>Sandboxed iframe</span></div>
+      </article>
+    </section>
+    <section class="panel activity" aria-label="Execution activity">
+      <div class="activity-head"><strong>Execution activity</strong><span id="activity-state">Ready</span></div>
+      <div class="logs" id="logs"><div class="log done"><i></i> Editor initialized</div><div class="log done"><i></i> Isolated preview prepared</div><div class="log"><i></i> Waiting for execution</div></div>
+      <p class="hint">Safety: preview code runs in a sandboxed iframe without same-origin access. Network connections are blocked by the preview's Content Security Policy. Do not paste secrets or credentials into client-side code.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function(){
+      'use strict';
+      var starter = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>My first preview</title>\n  <style>\n    * { box-sizing: border-box; }\n    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: linear-gradient(135deg, #e0f2fe, #dcfce7); color: #10251c; }\n    .card { padding: 36px; border-radius: 24px; background: white; box-shadow: 0 20px 60px #1232; text-align: center; max-width: 420px; }\n    button { border: 0; border-radius: 999px; padding: 11px 18px; background: #166534; color: white; cursor: pointer; }\n  </style>\n</head>\n<body>\n  <main class="card">\n    <h1>Hello, Moody!</h1>\n    <p>Your live sandbox is working. Edit this page and press Run code.</p>\n    <button id="hello">Test interaction</button>\n    <p id="result" aria-live="polite"></p>\n  </main>\n  <script>\n    document.getElementById("hello").addEventListener("click", function () {\n      document.getElementById("result").textContent = "JavaScript is running!";\n    });\n  <\\/script>\n</body>\n</html>';
+      var editor=document.getElementById('source'),frame=document.getElementById('preview'),logs=document.getElementById('logs'),toast=document.getElementById('toast'),state=document.getElementById('preview-state'),activity=document.getElementById('activity-state');
+      function notify(message){toast.textContent=message;toast.classList.add('show');window.clearTimeout(notify.timer);notify.timer=window.setTimeout(function(){toast.classList.remove('show')},1800)}
+      function log(message,status){var node=document.createElement('div');node.className='log '+(status||'');var dot=document.createElement('i');node.appendChild(dot);node.appendChild(document.createTextNode(message));logs.appendChild(node);while(logs.children.length>6)logs.removeChild(logs.firstChild)}
+      function withPolicy(source){var policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; media-src data: blob:; object-src \'none\'; form-action \'none\'; base-uri \'none\'">';var match=source.match(/<head[^>]*>/i);return match?source.replace(match[0],match[0]+policy):'<!doctype html><html><head>'+policy+'</head><body>'+source+'</body></html>'}
+      function run(){var code=editor.value;activity.textContent='Executing';state.textContent='Updating isolated preview…';log('Compiling preview document','active');document.getElementById('line-count').textContent=code.split('\n').length+' lines';frame.srcdoc=withPolicy(code);frame.onload=function(){state.textContent='Preview updated successfully';activity.textContent='Execution complete';log('Preview rendered successfully','done')};try{localStorage.setItem('moody-code-lab-draft',code)}catch(e){} }
+      try{editor.value=localStorage.getItem('moody-code-lab-draft')||starter}catch(e){editor.value=starter}
+      document.getElementById('run').addEventListener('click',run);document.getElementById('refresh').addEventListener('click',run);
+      document.getElementById('reset').addEventListener('click',function(){editor.value=starter;run();notify('Starter template restored')});
+      document.getElementById('copy').addEventListener('click',async function(){try{await navigator.clipboard.writeText(editor.value);notify('Code copied')}catch(e){editor.select();try{document.execCommand('copy');notify('Code copied')}catch(_){notify('Copy is unavailable in this browser')}}});
+      editor.addEventListener('input',function(){document.getElementById('line-count').textContent=editor.value.split('\n').length+' lines';state.textContent='Changes not run yet';activity.textContent='Draft changed'});
+      editor.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();var start=editor.selectionStart,end=editor.selectionEnd;editor.setRangeText('  ',start,end,'end')}});
+      run();
+    })();
+  </script>
+</body>
+</html>

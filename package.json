@@ -1,0 +1,24 @@
+{
+  "name": "moody-ai",
+  "version": "1.1.0",
+  "description": "Moody AI \u2014 streaming AI chat with modular agent skills, action protocol, workspace-scoped terminal runner, and persistent local store.",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "bun --hot index.js",
+    "check": "node --check index.js && node --check server.js && node --check action-protocol.js && node --check task-gate.js && node --check skill-loader.js && node --check attachment-parser.js && node --check web-search.js && node --check terminal-command.js && node --check public/js/app.js && node --check public/js/alert.js",
+    "test": "node --test tests/*.test.js",
+    "test:fast": "node --test tests/action-protocol.test.js tests/web-search.test.js tests/serial-queue.test.js tests/task-gate.test.js tests/attachment-parser.test.js tests/ledger.test.js tests/skills.test.js tests/static.test.js tests/workspace.static.test.js tests/terminal-sandbox.test.js",
+    "test:integration": "node --test tests/streaming.integration.test.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

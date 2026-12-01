@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Moody AI</title>
+  <link rel="icon" href="https://chat.junofficial.biz.id/moody.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/javascript.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/typescript.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/xml.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/css.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/python.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/bash.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/json.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/sql.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/php.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'] },
+        },
+      },
+    };
+    (function () {
+      var p = new URLSearchParams(location.search).get('XTransformPort');
+      if (p && /^\d{1,5}$/.test(p)) { try { sessionStorage.setItem('xtp', p); } catch (e) {} }
+      try {
+        var t = localStorage.getItem('moody-theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css?v=moody-local-skills-v2" />
+</head>
+<body class="h-full">
+  <div id="welcome-modal" class="welcome-modal-overlay" hidden aria-hidden="true">
+    <section class="welcome-modal-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+      <div class="welcome-modal-mark" aria-hidden="true">M</div>
+      <button id="welcome-close" class="welcome-modal-close" type="button" aria-label="Close welcome">×</button>
+      <p class="welcome-modal-eyebrow">YOUR WORKSPACE</p>
+      <h1 id="welcome-title">Welcome to Moody AI</h1>
+      <p id="welcome-description">A calm place to think, build, and make progress.</p>
+      <button id="welcome-start" class="welcome-modal-start" type="button">Get started</button>
+    </section>
+  </div>
+  <div id="app" class="flex h-dvh overflow-hidden bg-stone-50/70 font-sans text-stone-900 antialiased">
+
+    <div id="sidebar-overlay" class="fixed inset-0 z-30 hidden bg-stone-950/30 backdrop-blur-[2px] md:hidden" aria-hidden="true"></div>
+
+    <aside id="sidebar" aria-label="Sidebar"
+           class="fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-stone-200/70 bg-white/70 backdrop-blur-xl transition-transform duration-300 ease-out md:relative md:z-auto md:w-64 md:shrink-0 md:translate-x-0">
+
+      <div class="flex items-center gap-2.5 px-5 pb-1 pt-5">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md shadow-emerald-600/20">
+          <img src="https://chat.junofficial.biz.id/moody.jpg" alt="Moody AI" class="h-full w-full object-cover" />
+        </div>
+        <div class="min-w-0 leading-tight">
+          <p class="text-[15px] font-bold tracking-tight">Moody <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">AI</span></p>
+          <p class="text-[11px] font-medium text-stone-400">Chat workspace</p>
+        </div>
+        <button id="sidebar-close" class="ml-auto rounded-lg p-1.5 text-stone-400 transition hover:bg-stone-100 hover:text-stone-600" aria-label="Close sidebar" aria-controls="sidebar" title="Close sidebar">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="mt-4 px-3" aria-label="Primary">
+        <ul class="space-y-1">
+          <li>
+            <button data-nav="home"
+                    class="nav-item flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition">
+              <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Home
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="px-3 pt-4">
+        <button id="new-project"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-2.5 text-[13.5px] font-semibold text-white shadow-md shadow-stone-900/15 transition hover:bg-stone-800 active:scale-[0.98]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          New project
+        </button>
+      </div>
+
+      <div class="mt-5 flex min-h-0 flex-1 flex-col">
+        <p class="px-5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400">Recents</p>
+        <ul id="recents" class="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-3 pb-3"></ul>
+      </div>
+
+      <div class="mx-3 mb-3 rounded-2xl border border-stone-200/80 bg-white/60 p-3.5">
+        <div class="flex items-center justify-between text-[12px] font-medium">
+          <span class="text-stone-500">Token balance</span>
+          <span id="usage-text" class="tabular-nums text-stone-600">– / –</span>
+        </div>
+        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-100">
+          <div id="usage-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500"></div>
+        </div>
+        <p class="mt-2 text-[11px] text-stone-400">Free plan · resets at midnight</p>
+      </div>
+
+      <div class="border-t border-stone-200/70 px-4 py-3.5">
+        <div class="flex items-center gap-3">
+
+          <button id="user-profile-trigger" class="flex flex-1 items-center gap-3 text-left transition hover:opacity-80">
+            <div id="user-avatar" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-[13px] font-bold text-white">…</div>
+            <div class="min-w-0 flex-1 leading-tight">
+              <p id="user-name" class="truncate text-[13px] font-semibold">Loading…</p>
+              <p id="user-email" class="truncate text-[11px] text-stone-400"></p>
+            </div>
+          </button>
+
+          <button id="more-btn" title="Settings" aria-label="Settings" class="rounded-lg p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+        </div>
+      </div>
+    </aside>
+
+    <main id="workspace-main" class="relative flex min-w-0 flex-1 flex-col">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-dots opacity-40"></div>
+
+      <header class="relative z-10 flex h-14 shrink-0 items-center gap-2 border-b border-stone-200/60 bg-white/60 px-3 backdrop-blur-md sm:px-5">
+        <button id="sidebar-open" class="rounded-lg p-2 text-stone-500 transition hover:bg-stone-100 hover:text-stone-700" aria-label="Open sidebar" aria-expanded="true" aria-controls="sidebar" title="Toggle sidebar">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+        <h1 id="header-title" class="truncate text-sm font-semibold text-stone-700">New chat</h1>
+        <div class="ml-auto flex items-center gap-2">
+          <button id="theme-btn" aria-label="Toggle theme" title="Theme"
+                  class="rounded-full p-2 text-stone-500 transition hover:bg-stone-100 hover:text-stone-700">
+            <svg id="theme-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          </button>
+          <span class="hidden items-center gap-1.5 rounded-full border border-stone-200 bg-white/80 px-3 py-1 text-[12px] font-medium text-stone-600 sm:flex">
+            <svg class="h-3.5 w-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1-1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            <span id="header-model-name">Moody-AI Pro</span>
+          </span>
+        </div>
+      </header>
+
+      <div id="scroll-area" class="relative z-[1] min-h-0 flex-1 overflow-y-auto overscroll-contain">
+
+        <section id="hero" class="mx-auto flex min-h-full w-full max-w-3xl flex-col items-center justify-center px-4 py-10">
+          <div class="mb-6 flex flex-col items-center text-center animate-fade-up">
+            <div class="mb-5 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-xl shadow-emerald-600/25">
+              <img src="https://chat.junofficial.biz.id/moody.jpg" alt="Moody AI" class="h-full w-full object-cover" />
+            </div>
+            <h2 class="text-[28px] font-extrabold leading-tight tracking-tight sm:text-[34px]">
+              <span id="greeting">Hello</span>, <span id="greeting-name" class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">there</span>
+            </h2>
+            <p class="mt-2.5 text-[15px] text-stone-500">Ask Moody anything — from quick questions to deep work.</p>
+          </div>
+
+          <div id="hero-input-slot" class="w-full"></div>
+
+          <div id="suggestions" class="mt-6 grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+        </section>
+
+        <section id="chat" class="mx-auto hidden w-full max-w-3xl flex-col px-4 pb-8 pt-7">
+          <div id="messages" class="space-y-7"></div>
+        </section>
+      </div>
+
+      <div id="input-dock" class="relative z-10 hidden shrink-0 px-3 pt-3 sm:px-4" style="padding-bottom: max(1rem, env(safe-area-inset-bottom))">
+        <div class="pointer-events-none absolute inset-x-0 -top-12 h-12 bg-gradient-to-t from-stone-100/90 to-transparent"></div>
+        <div id="dock-input-slot" class="mx-auto w-full max-w-3xl"></div>
+        <p class="mx-auto mt-2.5 max-w-3xl text-center text-[11px] text-stone-400">Moody can make mistakes. Verify important information.</p>
+      </div>
+
+      <button id="scroll-bottom" aria-label="Scroll to latest message"
+              class="absolute bottom-36 right-5 z-10 hidden rounded-full border border-stone-200 bg-white/90 p-2.5 text-stone-500 shadow-md backdrop-blur transition hover:text-stone-800">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </button>
+    </main>
+
+    <aside id="preview-panel" aria-label="Live code preview" aria-hidden="true">
+      <button id="preview-resize" class="preview-resize" type="button" role="separator" aria-orientation="vertical" aria-label="Resize preview panel" aria-valuemin="280" aria-valuemax="960" aria-valuenow="520" tabindex="0" title="Drag to resize preview">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="preview-header">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="preview-live-dot"></span>
+            <h2 class="preview-heading">Live Preview</h2>
+          </div>
+          <p id="preview-title" class="preview-subtitle">Rendered in an isolated browser frame</p>
+        </div>
+        <div class="preview-actions">
+          <button id="preview-reload" type="button" title="Reload preview" aria-label="Reload preview">↻</button>
+          <button id="preview-fullscreen" type="button" title="Fullscreen" aria-label="Fullscreen preview">⛶</button>
+          <button id="preview-close" type="button" title="Close preview" aria-label="Close preview">×</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <iframe id="preview-frame" title="Generated code preview" sandbox="allow-scripts allow-modals allow-forms" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="preview-footer"><span>Sandboxed iframe</span><span>Network access blocked inside preview</span></div>
+    </aside>
+  </div>
+
+  <div id="toasts" class="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4" aria-live="polite"></div>
+
+  <input id="file-input" type="file" accept="*/*" multiple class="hidden" />
+
+  <template id="composer-template">
+    <div class="animate-fade-up relative rounded-3xl border border-stone-200/90 bg-white/85 shadow-[0_14px_44px_-14px_rgba(28,25,23,0.16)] backdrop-blur-xl transition-all duration-200 focus-within:border-emerald-300 focus-within:shadow-[0_18px_50px_-14px_rgba(5,150,105,0.28)]">
+      <div id="attachments" class="hidden flex-wrap gap-2 px-4 pt-3.5"></div>
+      <textarea id="prompt" rows="1" placeholder="Send a message" enterkeyhint="send"
+                class="max-h-52 w-full resize-none bg-transparent px-4 pb-1 pt-4 text-[15px] leading-relaxed outline-none placeholder:text-stone-400"></textarea>
+
+      <div class="flex items-center gap-2 px-3 pb-3 pt-2">
+        <div class="relative" id="plus-menu-root">
+          <button id="attach-btn" type="button" title="Add tools or files" aria-label="Add tools or files" aria-haspopup="menu" aria-expanded="false"
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200 text-stone-500 transition hover:bg-stone-50 hover:text-stone-700">
+            <svg id="plus-icon" class="h-[18px] w-[18px] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+
+          <div id="plus-menu" role="menu" aria-label="Composer actions"
+               class="absolute bottom-full left-0 z-20 mb-2 hidden w-56 rounded-2xl border border-stone-200 bg-white/95 p-1.5 shadow-xl shadow-stone-900/10 backdrop-blur-xl">
+            <button id="menu-photo-btn" type="button" role="menuitem"
+                    class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-stone-700 transition hover:bg-stone-100">
+              <svg class="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span>Photo</span>
+            </button>
+            <button id="menu-files-btn" type="button" role="menuitem"
+                    class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-medium text-stone-700 transition hover:bg-stone-100">
+              <svg class="h-4 w-4 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+              <span>Files</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="coding-mode-btn" type="button" aria-pressed="false"
+                class="flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-stone-200 bg-white/70 px-2.5 text-[11.5px] font-semibold text-stone-600 transition hover:bg-stone-50">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg>
+          <span>Coding</span>
+          <span id="coding-mode-badge" class="rounded-full bg-stone-100 px-1.5 py-0.5 text-[9px] font-semibold text-stone-500">Off</span>
+        </button>
+
+        <div class="relative shrink-0" id="skills-control-root">
+          <button id="skills-btn" type="button" aria-haspopup="dialog" aria-expanded="false"
+                  class="flex h-8 items-center gap-1.5 rounded-full border border-stone-200 bg-white/70 px-2.5 text-[11.5px] font-semibold text-stone-600 transition hover:bg-stone-50">
+            <svg class="h-3.5 w-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+            <span>Skills</span>
+            <span id="skills-count" class="hidden rounded-full bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">0</span>
+          </button>
+          <section id="skills-popover" role="dialog" aria-label="Agent Skills" aria-modal="false"
+                   class="skills-popover absolute bottom-full right-0 z-40 mb-3 hidden w-[min(21rem,calc(100vw-1.5rem))] rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-2xl shadow-stone-900/15 backdrop-blur-xl">
+            <div class="mb-2.5 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-[13px] font-semibold text-stone-800">Agent Skills</h3>
+                <p class="mt-0.5 text-[10.5px] leading-snug text-stone-400">Pilih instruksi tambahan untuk chat ini</p>
+              </div>
+              <button id="skills-close-btn" type="button" aria-label="Close skills" class="rounded-lg p-1 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700">×</button>
+            </div>
+            <div id="skills-list" class="skills-list max-h-52 space-y-1 overflow-y-auto" aria-live="polite">
+              <p class="px-1 py-3 text-[11px] text-stone-400">Loading skills…</p>
+            </div>
+            <p id="skills-status" class="mt-2 min-h-3 text-[10px] text-stone-400" aria-live="polite">Only local skills are available in this workspace.</p>
+          </section>
+        </div>
+
+        <select id="coding-stack-select" aria-label="Coding stack template"
+                class="coding-stack-select hidden rounded-full border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-[11.5px] font-semibold text-emerald-800 outline-none focus:border-emerald-400">
+          <option value="fullstack-app">Fullstack App</option>
+          <option value="react-tailwind">React + Tailwind</option>
+          <option value="landing-page">Landing Page</option>
+          <option value="node-api">Node.js API</option>
+        </select>
+
+        <span id="coding-mode-hint" class="hidden text-[10px] text-emerald-600">Coding models active</span>
+        <p id="attach-hint" class="hidden truncate text-[11px] text-stone-400"></p>
+
+        <div class="relative ml-auto" id="model-select-root">
+          <button id="model-btn" aria-haspopup="listbox" aria-expanded="false"
+                  class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium text-stone-600 transition hover:bg-stone-100">
+            <svg class="h-3.5 w-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1-1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            <span id="model-btn-label">Moody-AI Pro</span>
+            <svg class="h-3.5 w-3.5 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="model-menu" role="listbox" aria-label="Choose a model"
+               class="absolute bottom-full right-0 mb-2 hidden max-h-64 w-72 overflow-y-auto rounded-2xl border border-stone-200 bg-white/95 p-1.5 shadow-xl shadow-stone-900/10 backdrop-blur-xl">
+            <div id="model-options"></div>
+          </div>
+        </div>
+        <button id="send-btn" aria-label="Send message" disabled
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-900 text-white shadow-md shadow-stone-900/20 transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none active:scale-95">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <script src="/js/app.js?v=moody-local-skills-v2"></script>
+  <script src="/js/theme.js?v=moody-workspace-v3"></script>
+  <script src="/js/alert.js?v=moody-welcome-v1" defer></script>
+</body>
+</html>

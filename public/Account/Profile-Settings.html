@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Settings · Moody AI</title>
+  <link rel="icon" href="/moody.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'] } } },
+    };
+    (function () {
+      var p = new URLSearchParams(location.search).get('XTransformPort');
+      if (p && /^\d{1,5}$/.test(p)) { try { sessionStorage.setItem('xtp', p); } catch (e) {} }
+      try {
+        var t = localStorage.getItem('moody-theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css?v=moody-coding-v1" />
+  <style>
+    .sheet-enter { animation: sheetUp 0.28s cubic-bezier(0.21, 1.02, 0.73, 1) both; }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .fade-in { animation: fadeIn 0.18s ease both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body class="h-full bg-stone-50/70 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+
+  <div class="mx-auto flex min-h-dvh w-full max-w-4xl flex-col">
+    <header class="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 border-b border-stone-200/60 bg-stone-50/90 px-4 sm:px-6 backdrop-blur-md dark:border-stone-800 dark:bg-stone-950/90">
+      <button id="back-btn" class="-ml-2 rounded-full p-2 text-stone-600 transition hover:bg-stone-200 dark:text-stone-300 dark:hover:bg-stone-800" aria-label="Back">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <h1 class="text-[16px] font-semibold text-stone-800 dark:text-stone-100">Settings</h1>
+    </header>
+
+    <div class="flex-1 px-4 py-6 sm:px-6 sm:py-8 pb-24">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+        <div class="space-y-6">
+          <div>
+            <p class="mb-2 px-1 text-[12px] font-medium text-stone-500 dark:text-stone-400">Profile</p>
+            <div class="overflow-hidden rounded-2xl border border-stone-200/60 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+              <button id="account-row" class="flex w-full items-center gap-4 border-b border-stone-100 px-4 py-4 text-left transition hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">Account Settings</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button id="data-row" class="flex w-full items-center gap-4 px-4 py-4 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">Data Controls</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-2 px-1 text-[12px] font-medium text-stone-500 dark:text-stone-400">About</p>
+            <div class="overflow-hidden rounded-2xl border border-stone-200/60 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+              <div class="flex w-full items-center gap-4 border-b border-stone-100 px-4 py-4 dark:border-stone-800">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">App Version</span>
+                <span class="text-[14px] text-stone-500">1.0.0 (3210)</span>
+              </div>
+              <button id="tos-row" class="flex w-full items-center gap-4 px-4 py-4 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">Terms of Service</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <p class="mb-2 px-1 text-[12px] font-medium text-stone-500 dark:text-stone-400">App</p>
+            <div class="overflow-hidden rounded-2xl border border-stone-200/60 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+              <button id="lang-row" class="flex w-full items-center gap-4 border-b border-stone-100 px-4 py-4 text-left transition hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">Language</span>
+                <span id="lang-current" class="text-[14px] text-stone-500">English</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+
+              <button id="time-zone-row" class="flex w-full items-center gap-4 border-b border-stone-100 px-4 py-4 text-left transition hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">Time zone</span>
+                <span id="time-zone-current" class="max-w-[45%] truncate text-[14px] text-stone-500">Asia/Jakarta</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button id="theme-row" class="flex w-full items-center gap-4 border-b border-stone-100 px-4 py-4 text-left transition hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">Appearance</span>
+                <span id="theme-current" class="text-[14px] text-stone-500">System</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+
+              <button id="persona-row" class="flex w-full items-center gap-4 px-4 py-4 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/50">
+                <svg class="h-5 w-5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                <span class="flex-1 text-[15px] text-stone-800 dark:text-stone-100">AI Personality</span>
+                <span id="persona-current" class="text-[14px] text-stone-500">Default</span>
+                <svg class="h-4 w-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <button id="logout-btn" class="flex w-full items-center justify-center gap-2 rounded-2xl border border-stone-200/60 bg-white px-4 py-4 shadow-sm transition hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800/50">
+              <svg class="h-5 w-5 shrink-0 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              <span class="text-[15px] font-semibold text-rose-600 dark:text-rose-400">Log Out</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="mt-8 pb-6 text-center text-[12px] text-stone-400">
+        Made with care · Moody AI
+      </p>
+    </div>
+  </div>
+
+  <div id="persona-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="persona"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-1 text-[18px] font-bold text-stone-800 dark:text-stone-100">AI Personality</h2>
+      <p class="mb-4 text-[13px] text-stone-500 dark:text-stone-400">Choose how Moody talks to you.</p>
+      <div id="persona-options" class="space-y-2"></div>
+      <button data-close="persona" class="mt-4 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Cancel</button>
+    </div>
+  </div>
+
+  <div id="time-zone-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="time-zone"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-1 text-[18px] font-bold text-stone-800 dark:text-stone-100">Time zone</h2>
+      <p class="mb-4 text-[13px] text-stone-500 dark:text-stone-400">Used by Moody to understand today, tomorrow, and local schedules.</p>
+      <label for="time-zone-input" class="mb-2 block text-[12px] font-medium text-stone-500">IANA time zone</label>
+      <input id="time-zone-input" list="time-zone-options" autocomplete="off" spellcheck="false" value="Asia/Jakarta" class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-[14px] text-stone-800 outline-none focus:border-emerald-500 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100" />
+      <datalist id="time-zone-options"></datalist>
+      <p id="time-zone-error" class="mt-2 hidden text-[12px] text-rose-500">Enter a valid IANA time zone, for example Asia/Jakarta or UTC.</p>
+      <button id="time-zone-save" class="mt-4 w-full rounded-xl bg-emerald-600 py-3 text-[14px] font-semibold text-white transition hover:bg-emerald-500">Save time zone</button>
+      <button data-close="time-zone" class="mt-2 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Cancel</button>
+    </div>
+  </div>
+
+  <div id="theme-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="theme"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-4 text-[18px] font-bold text-stone-800 dark:text-stone-100">Appearance</h2>
+      <div id="theme-options" class="space-y-2"></div>
+      <button data-close="theme" class="mt-4 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Cancel</button>
+    </div>
+  </div>
+
+  <div id="lang-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="lang"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-1 text-[18px] font-bold text-stone-800 dark:text-stone-100">Language</h2>
+      <p class="mb-4 text-[13px] text-stone-500 dark:text-stone-400">Select your preferred display language.</p>
+      <div id="lang-options" class="space-y-2"></div>
+      <button data-close="lang" class="mt-4 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Cancel</button>
+    </div>
+  </div>
+
+  <div id="account-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="account"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-1 text-[18px] font-bold text-stone-800 dark:text-stone-100">Account Settings</h2>
+      <p class="mb-4 text-[13px] text-stone-500 dark:text-stone-400">Manage your profile details and credentials.</p>
+      <div class="space-y-3 py-2 text-sm text-stone-600 dark:text-stone-300">
+        <div class="flex items-center justify-between gap-4"><span class="text-stone-500">Display name</span><strong id="account-name" class="truncate font-semibold">Loading…</strong></div>
+        <div class="flex items-center justify-between gap-4"><span class="text-stone-500">Email address</span><strong id="account-email" class="truncate font-semibold">Loading…</strong></div>
+        <p class="text-xs leading-relaxed text-stone-400">Password and security changes are managed by the identity provider used to sign in.</p>
+      </div>
+      <button data-close="account" class="mt-4 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Close</button>
+    </div>
+  </div>
+
+  <div id="data-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="data"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-1 text-[18px] font-bold text-stone-800 dark:text-stone-100">Data Controls</h2>
+      <p class="mb-4 text-[13px] text-stone-500 dark:text-stone-400">Manage chat history, export data, or clear cache.</p>
+      <div class="space-y-3 py-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+        <p>Your conversations are associated with this Moody AI account and appear in the workspace history.</p>
+        <p class="text-xs text-stone-400">Bulk export and account-level deletion are not enabled in this deployment.</p>
+      </div>
+      <button data-close="data" class="mt-4 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Close</button>
+    </div>
+  </div>
+
+  <div id="tos-sheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-stone-950/40 backdrop-blur-sm fade-in" data-close="tos"></div>
+    <div class="sheet-enter absolute inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl bg-white p-5 shadow-2xl dark:bg-stone-900">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-stone-300 dark:bg-stone-700"></div>
+      <h2 class="mb-1 text-[18px] font-bold text-stone-800 dark:text-stone-100">Terms of Service</h2>
+      <p class="mb-4 text-[13px] text-stone-500 dark:text-stone-400">Moody AI Usage Guidelines</p>
+      <div class="max-h-60 space-y-2 overflow-y-auto py-2 text-[13px] leading-relaxed text-stone-600 dark:text-stone-300">
+        <p>1. By using Moody AI, you agree to interact responsibly and ethically.</p>
+        <p>2. We protect your privacy and ensure your conversations are secure.</p>
+        <p>3. Features and models are subject to change without prior notice.</p>
+      </div>
+      <button data-close="tos" class="mt-4 w-full rounded-xl border border-stone-200 py-3 text-[14px] font-medium text-stone-600 transition hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var GATEWAY_PORT = (function () {
+        try { return sessionStorage.getItem('xtp') || ''; } catch (e) { return ''; }
+      })();
+
+      function withPort(url) {
+        if (!GATEWAY_PORT) return url;
+        return url + (url.indexOf('?') === -1 ? '?' : '&') + 'XTransformPort=' + GATEWAY_PORT;
+      }
+
+      var PERSONAS = [
+        { id: 'Default', desc: 'Helpful, friendly, and clear.' },
+        { id: 'Programmer', desc: 'Code-first, precise, senior-engineer mindset.' },
+        { id: 'Creative', desc: 'Imaginative, playful, full of vivid ideas.' },
+        { id: 'Savage', desc: 'Brutally honest, sharp, and sarcastic.' },
+      ];
+
+      var THEMES = [
+        { id: 'light', label: 'Light', icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>' },
+        { id: 'dark', label: 'Dark', icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' },
+        { id: 'system', label: 'System', icon: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>' },
+      ];
+
+      var LANGUAGES = [
+        { id: 'English', desc: 'Default international language' },
+        { id: 'Indonesian', desc: 'Bahasa Indonesia' },
+      ];
+
+      function getPersona() {
+        try { return localStorage.getItem('moody-persona') || 'Default'; } catch (e) { return 'Default'; }
+      }
+      function setPersona(id) {
+        try { localStorage.setItem('moody-persona', id); } catch (e) {}
+      }
+
+      function getTheme() {
+        try { return localStorage.getItem('moody-theme') || 'system'; } catch (e) { return 'system'; }
+      }
+      function setTheme(id) {
+        try { localStorage.setItem('moody-theme', id); } catch (e) {}
+        applyTheme(id);
+      }
+
+      function getLang() {
+        try { return localStorage.getItem('moody-lang') || 'English'; } catch (e) { return 'English'; }
+      }
+      function setLang(id) {
+        try { localStorage.setItem('moody-lang', id); } catch (e) {}
+      }
+
+      function getTimeZone() {
+        try { return localStorage.getItem('moody-timezone') || 'Asia/Jakarta'; } catch (e) { return 'Asia/Jakarta'; }
+      }
+      function setTimeZone(value) {
+        try { localStorage.setItem('moody-timezone', value); } catch (e) {}
+      }
+
+      function isDark(theme) {
+        return theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.classList.toggle('dark', isDark(theme));
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function capitalize(s) {
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+
+      function openSheet(id) {
+        var el = document.getElementById(id + '-sheet');
+        if (el) el.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSheet(id) {
+        var el = document.getElementById(id + '-sheet');
+        if (el) el.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('back-btn').addEventListener('click', function () {
+          window.location.href = withPort('/');
+        });
+
+        var personaCurrent = document.getElementById('persona-current');
+        personaCurrent.textContent = getPersona();
+        var personaOptions = document.getElementById('persona-options');
+
+        function renderPersonas() {
+          personaOptions.innerHTML = '';
+          var current = getPersona();
+          PERSONAS.forEach(function (p) {
+            var selected = p.id === current;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'flex w-full items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition ' +
+              (selected ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/20' : 'border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800');
+            btn.innerHTML =
+              '<div class="min-w-0 flex-1">' +
+                '<p class="text-[14px] font-semibold ' + (selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-stone-800 dark:text-stone-100') + '">' + escapeHtml(p.id) + '</p>' +
+                '<p class="mt-0.5 text-[12px] text-stone-500 dark:text-stone-400">' + escapeHtml(p.desc) + '</p>' +
+              '</div>' +
+              (selected ? '<svg class="h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : '');
+            btn.addEventListener('click', function () {
+              setPersona(p.id);
+              personaCurrent.textContent = p.id;
+              renderPersonas();
+              setTimeout(function () { closeSheet('persona'); }, 120);
+            });
+            personaOptions.appendChild(btn);
+          });
+        }
+
+        document.getElementById('persona-row').addEventListener('click', function () {
+          renderPersonas();
+          openSheet('persona');
+        });
+
+        var themeCurrent = document.getElementById('theme-current');
+        function updateThemeLabel() {
+          themeCurrent.textContent = capitalize(getTheme());
+        }
+
+        function renderThemes() {
+          var wrap = document.getElementById('theme-options');
+          wrap.innerHTML = '';
+          var current = getTheme();
+          THEMES.forEach(function (t) {
+            var selected = t.id === current;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'flex w-full items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition ' +
+              (selected ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/20' : 'border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800');
+            btn.innerHTML =
+              '<svg class="h-5 w-5 shrink-0 ' + (selected ? 'text-emerald-600' : 'text-stone-500') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + t.icon + '</svg>' +
+              '<span class="flex-1 text-[14px] font-semibold ' + (selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-stone-800 dark:text-stone-100') + '">' + escapeHtml(t.label) + '</span>' +
+              (selected ? '<svg class="h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : '');
+            btn.addEventListener('click', function () {
+              setTheme(t.id);
+              updateThemeLabel();
+              renderThemes();
+              setTimeout(function () { closeSheet('theme'); }, 120);
+            });
+            wrap.appendChild(btn);
+          });
+        }
+
+        document.getElementById('theme-row').addEventListener('click', function () {
+          renderThemes();
+          openSheet('theme');
+        });
+
+        var langCurrent = document.getElementById('lang-current');
+        langCurrent.textContent = getLang();
+        var langOptions = document.getElementById('lang-options');
+
+        function renderLangs() {
+          langOptions.innerHTML = '';
+          var current = getLang();
+          LANGUAGES.forEach(function (l) {
+            var selected = l.id === current;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'flex w-full items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition ' +
+              (selected ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/20' : 'border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800');
+            btn.innerHTML =
+              '<div class="min-w-0 flex-1">' +
+                '<p class="text-[14px] font-semibold ' + (selected ? 'text-emerald-700 dark:text-emerald-300' : 'text-stone-800 dark:text-stone-100') + '">' + escapeHtml(l.id) + '</p>' +
+                '<p class="mt-0.5 text-[12px] text-stone-500 dark:text-stone-400">' + escapeHtml(l.desc) + '</p>' +
+              '</div>' +
+              (selected ? '<svg class="h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : '');
+            btn.addEventListener('click', function () {
+              setLang(l.id);
+              langCurrent.textContent = l.id;
+              renderLangs();
+              setTimeout(function () { closeSheet('lang'); }, 120);
+            });
+            langOptions.appendChild(btn);
+          });
+        }
+
+        document.getElementById('lang-row').addEventListener('click', function () {
+          renderLangs();
+          openSheet('lang');
+        });
+
+        var timeZoneInput = document.getElementById('time-zone-input');
+        var timeZoneCurrent = document.getElementById('time-zone-current');
+        var timeZoneError = document.getElementById('time-zone-error');
+        timeZoneInput.value = getTimeZone();
+        timeZoneCurrent.textContent = getTimeZone();
+        try {
+          var zoneList = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : ['UTC', 'Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura', 'Asia/Singapore', 'Asia/Tokyo', 'Europe/London', 'America/New_York'];
+          document.getElementById('time-zone-options').innerHTML = zoneList.map(function (zone) { return '<option value="' + escapeHtml(zone) + '"></option>'; }).join('');
+        } catch (e) {}
+        document.getElementById('time-zone-row').addEventListener('click', function () {
+          timeZoneInput.value = getTimeZone();
+          timeZoneError.classList.add('hidden');
+          openSheet('time-zone');
+        });
+        document.getElementById('time-zone-save').addEventListener('click', function () {
+          var zone = timeZoneInput.value.trim();
+          try {
+            new Intl.DateTimeFormat('en', { timeZone: zone });
+            if (!zone || zone.length > 80) throw new Error('Invalid timezone');
+            setTimeZone(zone);
+            timeZoneCurrent.textContent = zone;
+            timeZoneError.classList.add('hidden');
+            closeSheet('time-zone');
+          } catch (e) {
+            timeZoneError.classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('account-row').addEventListener('click', function () { openSheet('account'); });
+        document.getElementById('data-row').addEventListener('click', function () { openSheet('data'); });
+        fetch(withPort('/api/me'), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+          .then(function (response) {
+            if (!response.ok) throw new Error('Account profile is unavailable.');
+            return response.json();
+          })
+          .then(function (data) {
+            var user = data && data.user ? data.user : {};
+            var name = document.getElementById('account-name');
+            var email = document.getElementById('account-email');
+            if (name) name.textContent = user.name || 'Not provided';
+            if (email) email.textContent = user.email || 'Not provided';
+          })
+          .catch(function () {
+            var name = document.getElementById('account-name');
+            var email = document.getElementById('account-email');
+            if (name) name.textContent = 'Unavailable';
+            if (email) email.textContent = 'Unavailable';
+          });
+        document.getElementById('tos-row').addEventListener('click', function () { openSheet('tos'); });
+
+        updateThemeLabel();
+        applyTheme(getTheme());
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if (getTheme() === 'system') applyTheme('system');
+        });
+
+        document.querySelectorAll('[data-close]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            closeSheet(el.getAttribute('data-close'));
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeSheet('persona');
+            closeSheet('time-zone');
+            closeSheet('theme');
+            closeSheet('lang');
+            closeSheet('account');
+            closeSheet('data');
+            closeSheet('tos');
+          }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', async function () {
+          if (!confirm('Are you sure you want to log out?')) return;
+          try {
+            await fetch(withPort('/api/logout'), { method: 'POST', credentials: 'same-origin' });
+            window.location.href = withPort('/login');
+          } catch (e) {
+            alert('Log out failed — please try again.');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

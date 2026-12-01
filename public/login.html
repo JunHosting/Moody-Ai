@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Sign in · Moody AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e5e5e5'/%3E%3Cstop offset='1' stop-color='%2394a3b8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 12l4.8 12.2L49 29l-12.2 4.8L32 46l-4.8-12.2L15 29l12.2-4.8z' fill='%23171717'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'] },
+          colors: {
+            m3: {
+              'surface-dim':       '#0c0d0d',
+              surface:             '#121313',
+              'surface-container': '#1a1b1b',
+              'surface-high':      '#222323',
+              'surface-highest':   '#2b2c2c',
+              'on-surface':        '#e7e9e7',
+              'on-surface-var':    '#b9beb9',
+              outline:             '#6f736f',
+              'outline-variant':   '#3a3d3a',
+              primary:             '#d4d8d4',
+              'on-primary':        '#171817',
+            },
+          },
+          borderRadius: {
+            'm3-sm': '12px',
+            'm3-md': '16px',
+            'm3-lg': '24px',
+            'm3-xl': '28px',
+            'm3-2xl': '36px',
+          },
+          boxShadow: {
+            'm3-1': '0 1px 2px rgba(0,0,0,.4), 0 1px 3px 1px rgba(0,0,0,.25)',
+            'm3-2': '0 1px 2px rgba(0,0,0,.4), 0 2px 6px 2px rgba(0,0,0,.25)',
+            'm3-3': '0 4px 8px 3px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.45)',
+          },
+          keyframes: {
+            fadeUp: { '0%': { opacity: 0, transform: 'translateY(12px)' }, '100%': { opacity: 1, transform: 'none' } },
+            glow:   { '0%,100%': { opacity: .35 }, '50%': { opacity: .6 } },
+            shake:  {
+              '10%,90%': { transform: 'translateX(-1px)' },
+              '20%,80%': { transform: 'translateX(2px)' },
+              '30%,50%,70%': { transform: 'translateX(-3px)' },
+              '40%,60%': { transform: 'translateX(3px)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp .55s cubic-bezier(.21,1.02,.73,1) both',
+            glow:      'glow 6s ease-in-out infinite',
+            shake:     'shake .45s ease both',
+          },
+        },
+      },
+    };
+    (function () {
+      var p = new URLSearchParams(location.search).get('XTransformPort');
+      if (p && /^\d{1,5}$/.test(p)) { try { sessionStorage.setItem('xtp', p); } catch (e) {} }
+    })();
+  </script>
+  <style>
+    .bg-dots {
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .glass {
+      background: linear-gradient(160deg, rgba(38,40,40,.55) 0%, rgba(22,24,24,.65) 100%);
+      backdrop-filter: blur(22px) saturate(120%);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.06) inset,
+        0 24px 70px -24px rgba(0,0,0,.85),
+        0 8px 24px -12px rgba(0,0,0,.6);
+    }
+    .state-layer { position: relative; overflow: hidden; isolation: isolate; }
+    .state-layer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity .2s ease;
+      z-index: -1;
+    }
+    .state-layer:hover::before  { opacity: .06; }
+    .state-layer:active::before { opacity: .12; }
+    .focus-ring:focus-visible { outline: 2px solid #d4d8d4; outline-offset: 3px; }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 9999px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+  </style>
+</head>
+<body class="h-full bg-m3-surface font-sans text-m3-on-surface antialiased">
+
+  <div class="relative min-h-full overflow-hidden">
+
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute inset-0 bg-dots opacity-70"></div>
+      <div class="orb -top-32 -left-24 h-96 w-96 bg-white/5 animate-glow"></div>
+      <div class="orb -bottom-40 -right-24 h-[28rem] w-[28rem] bg-white/[0.04] animate-glow" style="animation-delay:-3s"></div>
+      <div class="orb top-1/3 right-1/4 h-72 w-72 bg-white/[0.03]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,.7)_100%)]"></div>
+    </div>
+
+    <main class="relative flex min-h-screen flex-col items-center justify-center px-4 py-10 sm:py-14">
+
+      <div class="mb-8 flex flex-col items-center gap-3 animate-fade-up">
+        <div class="flex h-14 w-14 items-center justify-center rounded-m3-2xl bg-gradient-to-br from-white to-neutral-400 shadow-m3-3">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
+            <path d="M12 3l2.55 6.45L21 12l-6.45 2.55L12 21l-2.55-6.45L3 12l6.45-2.55L12 3z" fill="#171817"/>
+          </svg>
+        </div>
+        <p class="text-xl font-bold tracking-tight text-m3-on-surface">
+          Moody <span class="bg-gradient-to-r from-white to-neutral-400 bg-clip-text text-transparent">AI</span>
+        </p>
+      </div>
+
+      <section class="w-full max-w-md animate-fade-up" style="animation-delay: 110ms">
+        <div id="login-card" class="glass rounded-m3-2xl p-7 sm:p-9">
+          <header class="mb-7 text-center">
+            <h1 class="text-2xl font-bold tracking-tight text-m3-on-surface">Welcome back</h1>
+            <p class="mt-2 text-sm text-m3-on-surface-var">Sign in to continue to Moody AI.</p>
+          </header>
+
+          <form id="login-form" class="space-y-4" novalidate>
+            <div id="error-box" class="hidden rounded-m3-sm border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300" role="alert"></div>
+
+            <div>
+              <label for="email" class="mb-1.5 block text-xs font-medium text-m3-on-surface-var">Email</label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-m3-outline">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </span>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"
+                       class="focus-ring w-full rounded-m3-md border border-m3-outline-variant bg-m3-surface-container/80 py-3 pl-10 pr-4 text-sm text-m3-on-surface placeholder:text-m3-outline transition focus:border-m3-primary" />
+              </div>
+            </div>
+
+            <div>
+              <label for="password" class="mb-1.5 block text-xs font-medium text-m3-on-surface-var">Password</label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-m3-outline">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••"
+                       class="focus-ring w-full rounded-m3-md border border-m3-outline-variant bg-m3-surface-container/80 py-3 pl-10 pr-11 text-sm text-m3-on-surface placeholder:text-m3-outline transition focus:border-m3-primary" />
+                <button type="button" id="toggle-pw" aria-label="Show password"
+                        class="absolute inset-y-0 right-3 flex items-center text-m3-outline transition hover:text-m3-on-surface">
+                  <svg id="eye-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button id="submit-btn" type="submit"
+                    class="state-layer focus-ring mt-2 flex w-full items-center justify-center gap-2 rounded-m3-xl bg-m3-primary py-3.5 text-sm font-semibold text-m3-on-primary shadow-m3-2 transition-transform duration-150 hover:shadow-m3-3 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60">
+              <span>Sign in</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="my-5 flex items-center gap-3">
+            <div class="h-px flex-1 bg-m3-outline-variant/60"></div>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-m3-outline">or</span>
+            <div class="h-px flex-1 bg-m3-outline-variant/60"></div>
+          </div>
+
+          <div class="space-y-4">
+            <a id="google-btn" href="https://junofficial.biz.id/sso/moody"
+               class="state-layer focus-ring flex w-full items-center justify-center gap-3 rounded-m3-xl border border-m3-outline-variant bg-m3-surface-high/70 py-3.5 text-sm font-semibold text-m3-on-surface shadow-m3-1 transition-transform duration-150 hover:border-m3-outline hover:shadow-m3-2 active:scale-[0.985]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.19v3.15C3.17 21.32 7.21 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.61H1.19C.43 8.14 0 9.87 0 12s.43 3.86 1.19 5.39l4.08-3.15z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.21 0 3.17 2.68 1.19 6.61l4.08 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              Sign in with Google
+            </a>
+          </div>
+        </div>
+
+        <p class="mt-6 text-center text-xs text-m3-outline">© 2026 Moody AI · Crafted with care</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var port = '';
+      try { port = sessionStorage.getItem('xtp') || ''; } catch (e) {}
+      function withPort(url) {
+        if (!port) return url;
+        return url + (url.indexOf('?') === -1 ? '?' : '&') + 'XTransformPort=' + port;
+      }
+
+      var form = document.getElementById('login-form');
+      var emailEl = document.getElementById('email');
+      var pwEl = document.getElementById('password');
+      var togglePw = document.getElementById('toggle-pw');
+      var eyeIcon = document.getElementById('eye-icon');
+      var errorBox = document.getElementById('error-box');
+      var submitBtn = document.getElementById('submit-btn');
+      var card = document.getElementById('login-card');
+
+      togglePw.addEventListener('click', function () {
+        var hidden = pwEl.type === 'password';
+        pwEl.type = hidden ? 'text' : 'password';
+        togglePw.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+        eyeIcon.innerHTML = hidden
+          ? '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>'
+          : '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+        var email = emailEl.value.trim();
+        var password = pwEl.value;
+        if (!email || !password) {
+          showError('Please enter your email and password.');
+          return;
+        }
+        submitBtn.disabled = true;
+        try {
+          var res = await fetch(withPort('/api/login'), {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ email: email, password: password }),
+          });
+          var data = {};
+          try { data = await res.json(); } catch (err) {}
+          if (!res.ok) {
+            showError(data && data.error ? data.error : 'Invalid email or password.');
+            submitBtn.disabled = false;
+            return;
+          }
+          var returnTo = new URLSearchParams(location.search).get('returnTo') || '/';
+          if (returnTo.charAt(0) !== '/' || returnTo.indexOf('//') === 0) returnTo = '/';
+          window.location.replace(withPort(returnTo));
+        } catch (err) {
+          showError('Network error. Please try again.');
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
