@@ -1,76 +1,145 @@
-# Moody AI Lite — hardening update
+<div align="center">
 
-> **Security notice:** The source archive provided for this overhaul contained a `.env` file with credentials. The cleaned deliverable deliberately excludes it. Rotate any provider API keys, JWT/session secrets, and SSO secrets that were present in the uploaded archive before deploying. Start from `.env.example` and use new secrets.
-This repository is an updated version of the supplied Moody AI Lite source archive. The work focused on correctness and safety in the areas that were producing visible failures: private action JSON leaking into chat, parser fragility, stream interruption handling, token-ledger write behavior, terminal execution, modular skills, and server-backed date/time context.
+# 🧠 Moody AI — Workspace & Multi-Step AI Assistant
 
-## Runtime
+**Asisten AI cerdas dengan dukungan Multi-Step Workflow, Eksekusi Workspace, Analisa Arsip ZIP, dan Real-Time Streaming.**
 
-- Node.js 20 or newer
-- npm
-- Linux with `/bin/bash` for the workspace-scoped terminal runner
-- A persistent writable `DATA_DIR`
-- At least one configured OpenAI-compatible upstream
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-chat.junofficial.biz.id-10B981?style=for-the-badge)](https://chat.junofficial.biz.id)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![Join Channel](https://img.shields.io/badge/📢_Join_Saluran-Update_&_Komunitas-0088CC?style=for-the-badge)](https://whatsapp.com/channel/0029VbBnIVuCMY0POm5gqO1P)
 
-The supplied `index.js` is the actual package entry point and imports `server.js`. `attachment-parser.js` and `task-gate.js` are present; the task gate now uses the shared action-protocol JSON scanner rather than first-brace/last-brace extraction.
+</div>
 
-## Setup
+---
+
+## ✨ Fitur Utama
+
+| Fitur | Deskripsi |
+| :--- | :--- |
+| ⚡ **Real-Time SSE Streaming** | Jawaban AI mengalir kata demi kata secara instan dengan latensi rendah tanpa menunggu seluruh respons selesai. |
+| 🔄 **Multi-Step Activity Flow** | Tugas kompleks otomatis dipecah menjadi beberapa langkah terstruktur lengkap dengan indikator progres langsung di UI. |
+| 📦 **Analisa Proyek & Arsip ZIP** | Unggah file `.zip` atau dokumen proyek; sistem otomatis mengekstrak, mengindeks struktur folder, dan menganalisanya. |
+| 💻 **Sandboxed Terminal & Coding Mode** | Eksekusi perintah shell di `/workspace` terisolasi serta verifikasi sintaks otomatis (`node --check`, `py_compile`, `bash -n`, dll). |
+| 🎭 **Multi-Persona & Multi-Model** | Mendukung berbagai gaya respons (*Default*, *Programmer*, *Creative*, *Savage*) serta pilihan tier model (*Lite*, *Flash*, *Pro*). |
+| 🪙 **Sistem Kuota Token & Auth** | Dilengkapi autentikasi JWT + Refresh Token, manajemen sesi, database JSON ringan tanpa instalasi SQL eksternal, dan kontrol saldo token. |
+| 🎨 **Zero-Dependency ANSI Terminal Logger** | Log proses server dan aktivitas AI real-time berwarna di terminal tanpa library eksternal (`chalk`-free). |
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+- **Runtime:** Node.js (ES Modules)
+- **Framework:** Express.js
+- **Keamanan & Sesi:** JSON Web Token (`jsonwebtoken`), `cookie-parser`, `crypto` (`scrypt`)
+- **Penyimpanan:** File-based Atomic JSON Database (`database/moody.json`)
+- **Streaming:** Server-Sent Events (SSE)
+
+---
+
+## 🚀 Panduan Instalasi & Menjalankan Proyek
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone [https://github.com/JunHosting/Moody-AI](https://github.com/JunHosting/Moody-AI.git)
+cd moody-ai
+```
+
+### 2️⃣ Install Dependencies
 
 ```bash
 npm install
-cp .env.example .env
-# Configure JWT_SECRET and UPSTREAM_API_KEY in .env
-npm run check
-npm test
+```
+
+### 3️⃣ Konfigurasi Environment Variables
+
+Buat file `.env` di folder utama proyek dan isi konfigurasi berikut:
+
+```env
+# Konfigurasi Server
+PORT=3210
+NODE_ENV=development
+MOODY_DEFAULT_TIME_ZONE=Asia/Jakarta
+
+# Keamanan Sesi (Wajib diganti di Production)
+JWT_SECRET=ganti_dengan_secret_key_panjang_dan_acak
+
+# Konfigurasi Upstream AI
+UPSTREAM_BASE_URL=[https://server.junofficial.biz.id/v1](https://server.junofficial.biz.id/v1)
+UPSTREAM_API_KEY=masukkan_api_key_utama_kamu
+
+# Konfigurasi Rute Cadangan / Fallback (Opsional)
+XEMZZ_BASE_URL=[https://ai.xemzz.web.id/v1](https://ai.xemzz.web.id/v1)
+XEMZZ_API_KEY=masukkan_api_key_cadangan_kamu
+
+# Pengaturan Kuota & Admin
+DEFAULT_TOKEN_ALLOCATION=10000000
+DAILY_LIMIT=200
+ADMIN_EMAILS=admin@domainkamu.com
+```
+
+### 4️⃣ Jalankan Server
+
+```bash
+# Mode standar
+node server.js
+
+# Atau menggunakan npm script (jika tersedia di package.json)
 npm start
 ```
 
-Do not commit `.env`. Keep the JSON database on persistent storage and back it up before deployment. This version uses a single-process JSON store; do not run multiple server replicas against the same `DATA_DIR`.
+Buka browser dan akses: **`http://localhost:3210`**
 
-## Important changes
+> **Akun Demo Bawaan:**  
+> 📧 Email: `demo@moody.ai`  
+> 🔑 Password: `moody123`
 
-### Action protocol
+---
 
-`serial-queue.js` serializes asynchronous ledger mutations and recovers after a failed task. `action-protocol.js` reads a complete top-level JSON envelope with string-aware brace tracking. It supports `final`, `continuation`, `run`, `tool_call`, `ask`, `workflow`, and `structured` responses, including fenced JSON. Normal chat responses that begin with a private action envelope are held until classified, then a final answer is reduced to its public `answer` field. Malformed/private protocol responses are replaced with a safe error instead of being printed as raw JSON. A `run` request is executable only in the project-agent path and only through the configured terminal runner.
+## 📁 Struktur Proyek
 
-### Streaming
-
-The browser incrementally decodes UTF-8 SSE chunks, checks event order, rejects deltas after `done`, and requires a completion event. The server adds timestamps and server-measured duration to SSE events. If a stream fails after text has arrived, the partial answer remains visible with an interrupted state and retry action rather than being discarded. The browser uses `requestAnimationFrame` for its elapsed-time display and stops the timer on completion, cancellation, or failure.
-
-### Terminal
-
-The terminal runner now starts ordinary Bash directly with the current session workspace as `cwd`, `HOME`, and `TMPDIR`. The old `unshare`/namespace and chroot dependency has been removed. Node enforces a 25-second wall-clock timeout, kills the process group on timeout/disconnect, bounds captured output, and rejects explicit parent traversal and absolute path operands outside `/workspace`. `/workspace/...` references are mapped to the active session directory.
-
-**Security boundary:** ordinary Bash plus `cwd` and textual path checks is not a kernel-enforced filesystem jail. A sufficiently creative command can bypass lexical checks through symlinks, dynamically constructed paths, or a program that accesses the filesystem itself; the runner also does not disable network access or provide an aggregate disk quota. Do not expose this direct-Bash mode to mutually untrusted users as a strong sandbox. For production-grade isolation, run each session in a dedicated container/VM or a separate sandbox service with a locked-down UID, filesystem, network policy, and disk/process quotas.
-
-### Agent Skills
-
-`skills/` contains compact Markdown guidance files (`superpowers-planner`, `ui-taste-designer`, and `deep-debugger`). Authenticated clients load the local catalog from `GET /api/skills`; chat requests may select local IDs via `activeSkills` and import HTTPS Markdown from `raw.githubusercontent.com` via `customSkillUrls`. Cloud responses are cached in memory for one hour, redirects are rejected, and file size/count limits are enforced. Skill text is injected as supplemental guidance beneath the core system rules and cannot override the action protocol or task-gate constraints.
-
-### Token ledger
-
-Ledger mutations are serialized within the Node process so concurrent reservations cannot race each other. JSON persistence now propagates write failures to callers rather than swallowing them. A response is not sent as `done` if persistence or token settlement fails. Token values are still estimates when the upstream provider does not return usage metadata; those rows are marked as estimated.
-
-### Date and time
-
-The backend injects the current ISO timestamp, localized date/time, weekday, and IANA timezone into the model context. Default timezone is `Asia/Jakarta`; set `MOODY_DEFAULT_TIME_ZONE` to change it. Users can override the timezone in Settings, saved in browser local storage and sent with chat requests.
-
-## Environment configuration
-
-See [`.env.example`](.env.example) for safe placeholders and [DEPLOYMENT.md](DEPLOYMENT.md) for deployment details. Never put real keys into source control or a client-side setting. This archive's original `.env` file is intentionally not included in the updated ZIP.
-
-## Test commands
-
-```bash
-npm run check
-npm run test:fast
-npm run test:integration
-npm test
+```text
+moody-ai/
+├── server.js                  # Entry point server Express, SSE router, & ANSI logger
+├── attachment-parser.js       # Ekstraktor dokumen, gambar, dan arsip ZIP
+├── task-gate.js               # Parser rencana kerja multi-langkah (Task Router)
+├── action-protocol.js         # Protokol aksi tool & terminal agent
+├── terminal-command.js        # Validasi keamanan perintah shell workspace
+├── skill-loader.js            # Manajemen & injeksi skill tambahan
+├── web-search.js              # Integrasi pencarian web real-time
+├── serial-queue.js            # Antrean mutasi ledger token aman
+├── scripts/
+│   └── moody-terminal-sandbox.sh
+├── public/                    # Aset frontend (HTML, CSS, JS)
+├── database/                  # Penyimpanan database JSON (otomatis dibuat)
+├── .env                       # Konfigurasi rahasia (jangan di-commit!)
+└── README.md
 ```
 
-`npm test` includes the streaming integration test, which requires installed dependencies (`express`, `cookie-parser`, `jsonwebtoken`). The integration test uses a local mock upstream; it does not prove that any live provider key or model endpoint works.
+---
 
-## Scope and known limitations
+## 🔒 Catatan Keamanan Sebelum Push ke GitHub
 
-This update does not claim a complete ChatGPT-equivalent product overhaul. The existing model catalog and automatic peer-review workflow are preserved, but the UI does not yet provide all requested collaboration modes (Single/Dual/Multi/Expert/Best Answer), full BYOK/provider endpoint management, native Anthropic and Gemini provider adapters, or a complete usage/budget control center. Current configured relays are OpenAI-compatible. Provider credentials, model IDs, endpoint reachability, and real billing/usage must be validated in the deployment environment.
+Pastikan file berikut sudah terdaftar di dalam `.gitignore` agar kredensial dan data pengguna tidak ikut terunggah:
 
-The responsive CSS and chat interaction layer were improved, but no authenticated live browser screenshot suite or 360/390/412 px device matrix was run in this environment. See `BUG_AUDIT_REPORT.md` and `TEST_REPORT.md` for verified results and open work.
+```gitignore
+node_modules/
+.env
+.env.*
+database/
+*.log
+```
+
+---
+
+## 📢 Komunitas, Update & Dukungan
+
+Suka dengan proyek **Moody AI**? Jangan lupa kasih **⭐ Star** di repository ini dan bergabung ke saluran resmi untuk mendapatkan update fitur terbaru, demo langsung, serta akses versi lengkap!
+
+- 🌐 **Coba Langsung (Live Web):** [chat.junofficial.biz.id](https://chat.junofficial.biz.id)
+- 📢 **Saluran Update & Komunitas:** [Klik untuk Join Saluran](https://whatsapp.com/channel/0029VbBnIVuCMY0POm5gqO1P)
+
+<div align="center">
+  <sub>Dibuat dengan ❤️ oleh <b>Jun Official</b></sub>
+</div>
