@@ -154,19 +154,7 @@ Moody-AI/
 ---
 
 <h2>
-  <img src="https://api.iconify.design/line-md/alert-circle-loop.svg?color=%23EF4444&height=22" width="22" height="22" align="center" />
-  Catatan Keamanan Sebelum Push ke GitHub
-</h2>
 
-Pastikan file berikut sudah terdaftar di dalam `.gitignore` agar kredensial dan data pengguna tidak ikut terunggah:
-
-```gitignore
-node_modules/
-.env
-.env.*
-database/
-*.log
-```
 
 ---
 
